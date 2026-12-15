@@ -8,7 +8,7 @@ Lines marked **Upgrade step** need you to act after updating.
 
 ### Security
 
--   Updated the PHP packages within their current versions, including Laravel, to fix known security advisories. No upgrade steps. (#PR)
+-   Updated the PHP packages within their current versions, including Laravel, to fix known security advisories. No upgrade steps. (#304)
 
 ## [2.3.1] - 2026-10-22
 
