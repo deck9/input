@@ -1,10 +1,13 @@
 import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
 import IntegrationEdit from "./IntegrationEdit.vue";
-import { callUpdateformWebhooks } from "@/api/webhooks.js";
+import {
+    callCreateformWebhooks,
+    callUpdateformWebhooks,
+} from "@/api/webhooks.js";
 
 vi.mock("@/api/webhooks.js", () => ({
-    callCreateformWebhooks: vi.fn(),
+    callCreateformWebhooks: vi.fn().mockResolvedValue({}),
     callUpdateformWebhooks: vi.fn().mockResolvedValue({}),
     callDeleteFormIntegration: vi.fn(),
 }));
@@ -43,6 +46,29 @@ describe("integration edit", () => {
                 headers: { Authorization: "Bearer secret" },
             }),
         );
+
+        wrapper.unmount();
+    });
+
+    it.each([
+        ["a new", undefined, callCreateformWebhooks],
+        ["an existing", { id: 1 } as FormWebhookModel, callUpdateformWebhooks],
+    ])("saves %s webhook without a native form submit", async (_, webhook, call) => {
+        vi.mocked(call).mockClear();
+        const wrapper = mount(IntegrationEdit, {
+            props: { form: { uuid: "form1" } as FormModel },
+            attachTo: document.body,
+        });
+
+        wrapper.vm.edit(webhook);
+        await flushPromises();
+
+        const event = new Event("submit", { cancelable: true });
+        document.querySelector("form")?.dispatchEvent(event);
+        await flushPromises();
+
+        expect(event.defaultPrevented).toBe(true);
+        expect(call).toHaveBeenCalledOnce();
 
         wrapper.unmount();
     });

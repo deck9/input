@@ -19,7 +19,7 @@
             >
               <DialogPanel class="pointer-events-auto w-screen max-w-lg">
                 <form
-                  @submit="saveIntegration"
+                  @submit.prevent="saveIntegration"
                   class="flex h-full flex-col divide-y divide-grey-200 bg-white shadow-xl"
                 >
                   <div
