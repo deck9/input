@@ -6,6 +6,10 @@ Lines marked **Upgrade step** need you to act after updating.
 
 ## [Unreleased]
 
+### Security
+
+-   Updated frontend packages (DOMPurify, markdown-it, Vite, cross-spawn, follow-redirects, ws) to fix known security advisories. (#PR)
+
 ## [2.3.1] - 2026-10-22
 
 A small fix release: the two-factor Log in button works on click, the top bar keeps one height, the Preview button shows when it's on, and the container starts without a PHP warning. No upgrade steps.
