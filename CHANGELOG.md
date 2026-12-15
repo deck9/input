@@ -6,6 +6,10 @@ Lines marked **Upgrade step** need you to act after updating.
 
 ## [Unreleased]
 
+### Security
+
+-   Updated the PHP packages within their current versions, including Laravel, to fix known security advisories. No upgrade steps. (#PR)
+
 ## [2.3.1] - 2026-10-22
 
 A small fix release: the two-factor Log in button works on click, the top bar keeps one height, the Preview button shows when it's on, and the container starts without a PHP warning. No upgrade steps.
