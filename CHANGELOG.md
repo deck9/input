@@ -8,7 +8,7 @@ Lines marked **Upgrade step** need you to act after updating.
 
 ### Security
 
--   Updated frontend packages (DOMPurify, markdown-it, Vite, cross-spawn, follow-redirects, ws) to fix known security advisories. (#PR)
+-   Updated frontend packages (DOMPurify, markdown-it, Vite, cross-spawn, follow-redirects, ws) to fix known security advisories. (#305)
 
 ## [2.3.1] - 2026-10-22
 
