@@ -6,6 +6,10 @@ Lines marked **Upgrade step** need you to act after updating.
 
 ## [Unreleased]
 
+### Fixed
+
+-   Saving an integration in Firefox no longer reloads the page instead of saving it. (#306)
+
 ### Security
 
 -   Updated the PHP packages within their current versions, including Laravel, to fix known security advisories. No upgrade steps. (#304)
