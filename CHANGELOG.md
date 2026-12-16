@@ -14,6 +14,7 @@ Lines marked **Upgrade step** need you to act after updating.
 
 -   Updated the PHP packages within their current versions, including Laravel, to fix known security advisories. No upgrade steps. (#304)
 -   Updated frontend packages (DOMPurify, markdown-it, Vite, cross-spawn, follow-redirects, ws) to fix known security advisories. (#305)
+-   Updated vue-i18n, which translates the form texts, to version 11 to fix known XSS advisories. No upgrade steps. (#307)
 
 ## [2.3.1] - 2026-10-22
 
