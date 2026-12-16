@@ -6,6 +6,10 @@ Lines marked **Upgrade step** need you to act after updating.
 
 ## [Unreleased]
 
+### Changed
+
+-   Adding and editing an integration is now covered by an automated browser test. Nothing changes for you. (#309)
+
 ### Fixed
 
 -   Saving an integration in Firefox no longer reloads the page instead of saving it. (#306)
