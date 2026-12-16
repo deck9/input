@@ -81,10 +81,18 @@
                         <button
                           type="button"
                           class="text-sm text-red-500 underline"
+                          :disabled="isSaving"
                           @click="deleteIntegration"
                         >
                           Delete Integration
                         </button>
+                        <p
+                          v-if="hasDeleteFailed"
+                          role="alert"
+                          class="mt-2 text-sm text-red-700"
+                        >
+                          Couldn't delete the integration. Try again.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -142,6 +150,7 @@ const props = defineProps<{
 const webhook = ref<FormWebhookModel | null>(null);
 const open = ref(false);
 const isSaving = ref(false);
+const hasDeleteFailed = ref(false);
 
 const webhookRequestMethod = ref([
   { id: "GET", label: "GET", value: "GET" },
@@ -169,6 +178,7 @@ const edit = (payload?: FormWebhookModel) => {
     webhookMethod.value = webhookRequestMethod.value[0];
   }
 
+  hasDeleteFailed.value = false;
   open.value = true;
 };
 
@@ -177,22 +187,27 @@ const close = () => {
   webhook.value = null;
 };
 
-const deleteIntegration = () => {
+const deleteIntegration = async () => {
   if (!webhook.value) return;
 
   if (!confirm("Are you sure you want to delete this webhook?")) return;
 
   isSaving.value = true;
+  hasDeleteFailed.value = false;
 
   try {
-    callDeleteFormIntegration(props.form, webhook.value);
+    await callDeleteFormIntegration(props.form, webhook.value);
+
+    emits("updated");
+
     setTimeout(() => {
-      emits("updated");
       close();
+      isSaving.value = false;
     }, 500);
-    isSaving.value = false;
   } catch (e) {
-    console.warn(e);
+    console.error(e);
+    hasDeleteFailed.value = true;
+    isSaving.value = false;
   }
 };
 
