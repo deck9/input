@@ -29,7 +29,7 @@
         "prettier-plugin-tailwindcss": "^0.6.6",
         "tailwind-config-viewer": "^2.0.4",
         "vite": "^6.4.6",
-        "vitepress": "^1.3.4",
+        "vitepress": "2.0.0-alpha.21",
         "vitest": "^4.1.11"
     },
     "dependencies": {
@@ -77,10 +77,5 @@
         "vue3-smooth-dnd": "^0.0.6",
         "yup": "^1.4.0",
         "ziggy-js": "^2.3.0"
-    },
-    "overrides": {
-        "vitepress": {
-            "vite": "$vite"
-        }
     }
 }
