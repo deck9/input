@@ -75,6 +75,26 @@ describe("integration edit", () => {
         wrapper.unmount();
     });
 
+    it.each([
+        ["Add Integration", undefined, false],
+        ["Edit Integration", { id: 1 } as FormWebhookModel, true],
+    ])("%s panel: delete button shown is %s", async (title, webhook, shown) => {
+        const wrapper = mount(IntegrationEdit, {
+            props: { form: { uuid: "form1" } as FormModel },
+            attachTo: document.body,
+        });
+
+        wrapper.vm.edit(webhook);
+        await flushPromises();
+
+        expect(document.body.textContent).toContain(title);
+        expect(document.body.textContent?.includes("Delete Integration")).toBe(
+            shown,
+        );
+
+        wrapper.unmount();
+    });
+
     it("keeps the panel open with the entries and shows errors when a save fails", async () => {
         vi.useFakeTimers({ toFake: ["setTimeout"] });
         vi.spyOn(console, "error").mockImplementation(() => {});

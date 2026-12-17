@@ -95,7 +95,7 @@
                           {{ fieldErrors.webhook_url[0] }}
                         </p>
                       </div>
-                      <div class="mb-4">
+                      <div v-if="webhook?.id" class="mb-4">
                         <button
                           type="button"
                           class="text-sm text-red-500 underline"
