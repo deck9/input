@@ -9,6 +9,7 @@ Lines marked **Upgrade step** need you to act after updating.
 ### Fixed
 
 -   Saving an integration in Firefox no longer reloads the page instead of saving it. (#306)
+-   If deleting an integration fails, the panel stays open and shows an error instead of closing as if it had worked. (#308)
 
 ### Security
 
