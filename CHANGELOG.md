@@ -6,6 +6,10 @@ Lines marked **Upgrade step** need you to act after updating.
 
 ## [Unreleased]
 
+### Security
+
+-   Updated three build-time packages (qs, terser, postcss-selector-parser) to fix known moderate advisories. (#310)
+
 ### Changed
 
 -   Adding and editing an integration is now covered by an automated browser test. Nothing changes for you. (#309)
