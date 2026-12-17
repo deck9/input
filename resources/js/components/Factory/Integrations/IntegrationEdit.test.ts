@@ -1,4 +1,5 @@
 import { flushPromises, mount } from "@vue/test-utils";
+import { AxiosError } from "axios";
 import { describe, expect, it, vi } from "vitest";
 import IntegrationEdit from "./IntegrationEdit.vue";
 import {
@@ -72,6 +73,62 @@ describe("integration edit", () => {
         expect(call).toHaveBeenCalledOnce();
 
         wrapper.unmount();
+    });
+
+    it("keeps the panel open with the entries and shows errors when a save fails", async () => {
+        vi.useFakeTimers({ toFake: ["setTimeout"] });
+        vi.spyOn(console, "error").mockImplementation(() => {});
+        vi.mocked(callUpdateformWebhooks)
+            .mockRejectedValueOnce(
+                new AxiosError("Unprocessable", "ERR_BAD_REQUEST", undefined, null, {
+                    status: 422,
+                    data: { errors: { webhook_url: ["The webhook url is invalid."] } },
+                } as never),
+            )
+            .mockRejectedValueOnce(new Error("Network Error"))
+            .mockResolvedValueOnce({} as never);
+        const wrapper = mount(IntegrationEdit, {
+            props: { form: { uuid: "form1" } as FormModel },
+            attachTo: document.body,
+        });
+
+        wrapper.vm.edit({
+            id: 1,
+            name: "Zapier",
+            webhook_url: "nope",
+            webhook_method: "POST",
+        } as FormWebhookModel);
+        await flushPromises();
+
+        const save = async () => {
+            document.querySelector("form")?.dispatchEvent(new Event("submit"));
+            await flushPromises();
+            vi.advanceTimersByTime(500);
+            await flushPromises();
+        };
+
+        await save();
+        expect(document.body.textContent).toContain("Edit Integration");
+        expect(document.querySelector('[role="alert"]')?.textContent).toContain(
+            "Couldn't save the integration",
+        );
+        expect(document.body.textContent).toContain("The webhook url is invalid.");
+        expect(
+            (document.querySelector("#webhook-url") as HTMLInputElement).value,
+        ).toBe("nope");
+        expect(wrapper.emitted("updated")).toBeUndefined();
+
+        await save();
+        expect(document.querySelector('[role="alert"]')).not.toBeNull();
+        expect(document.body.textContent).not.toContain("The webhook url is invalid.");
+
+        await save();
+        expect(document.querySelector('[role="alert"]')).toBeNull();
+        expect(wrapper.emitted("updated")).toHaveLength(1);
+        expect(document.body.textContent).not.toContain("Edit Integration");
+
+        wrapper.unmount();
+        vi.useRealTimers();
     });
 
     it("keeps the panel open with an error until a delete succeeds", async () => {
