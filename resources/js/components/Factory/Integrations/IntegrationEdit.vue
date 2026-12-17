@@ -56,6 +56,12 @@
                           v-model="name"
                           placeholder="Name"
                         />
+                        <p
+                          v-if="fieldErrors.name"
+                          class="mt-1 text-sm text-red-700"
+                        >
+                          {{ fieldErrors.name[0] }}
+                        </p>
                       </div>
                       <div class="mb-4">
                         <D9Label id="webhook-method" label="Submit Method" />
@@ -65,6 +71,12 @@
                           :options="webhookRequestMethod"
                           v-model="webhookMethod"
                         />
+                        <p
+                          v-if="fieldErrors.webhook_method"
+                          class="mt-1 text-sm text-red-700"
+                        >
+                          {{ fieldErrors.webhook_method[0] }}
+                        </p>
                       </div>
                       <div class="mb-4">
                         <D9Label id="webhook-url" label="Webhook URL" />
@@ -76,6 +88,12 @@
                           v-model="webhookUrl"
                           placeholder="https://"
                         />
+                        <p
+                          v-if="fieldErrors.webhook_url"
+                          class="mt-1 text-sm text-red-700"
+                        >
+                          {{ fieldErrors.webhook_url[0] }}
+                        </p>
                       </div>
                       <div v-if="webhook?.id" class="mb-4">
                         <button
@@ -100,6 +118,14 @@
                     class="flex flex-shrink-0 justify-end px-4 py-4"
                     :class="{ 'pointer-events-none opacity-50': isSaving }"
                   >
+                    <p
+                      v-if="hasSaveFailed"
+                      role="alert"
+                      class="mr-auto self-center text-sm text-red-700"
+                    >
+                      Couldn't save the integration. Check your entries and try
+                      again.
+                    </p>
                     <D9Button
                       label="Cancel"
                       type="button"
@@ -125,6 +151,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { isAxiosError } from "axios";
 import {
   Dialog,
   DialogPanel,
@@ -151,6 +178,8 @@ const webhook = ref<FormWebhookModel | null>(null);
 const open = ref(false);
 const isSaving = ref(false);
 const hasDeleteFailed = ref(false);
+const hasSaveFailed = ref(false);
+const fieldErrors = ref<Record<string, string[]>>({});
 
 const webhookRequestMethod = ref([
   { id: "GET", label: "GET", value: "GET" },
@@ -179,6 +208,8 @@ const edit = (payload?: FormWebhookModel) => {
   }
 
   hasDeleteFailed.value = false;
+  hasSaveFailed.value = false;
+  fieldErrors.value = {};
   open.value = true;
 };
 
@@ -213,6 +244,8 @@ const deleteIntegration = async () => {
 
 const saveIntegration = async () => {
   isSaving.value = true;
+  hasSaveFailed.value = false;
+  fieldErrors.value = {};
 
   try {
     if (webhook.value && webhook.value.id) {
@@ -239,6 +272,10 @@ const saveIntegration = async () => {
     }, 500);
   } catch (e) {
     console.error(e);
+    hasSaveFailed.value = true;
+    if (isAxiosError(e) && e.response?.status === 422) {
+      fieldErrors.value = e.response.data?.errors ?? {};
+    }
     isSaving.value = false;
   }
 };
