@@ -77,5 +77,10 @@
         "vue3-smooth-dnd": "^0.0.6",
         "yup": "^1.4.0",
         "ziggy-js": "^2.3.0"
+    },
+    "overrides": {
+        "vitepress": {
+            "vite": "$vite"
+        }
     }
 }

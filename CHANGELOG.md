@@ -22,6 +22,7 @@ Lines marked **Upgrade step** need you to act after updating.
 -   Updated frontend packages (DOMPurify, markdown-it, Vite, cross-spawn, follow-redirects, ws) to fix known security advisories. (#305)
 -   Updated vue-i18n, which translates the form texts, to version 11 to fix known XSS advisories. No upgrade steps. (#307)
 -   Updated three build-time packages (qs, terser, postcss-selector-parser) to fix known moderate advisories. (#310)
+-   Fixed a critical advisory in the Vite copy used by the docs site (it only affects the docs development server, not the app). No upgrade steps. (#313)
 
 ## [2.3.1] - 2026-10-22
 
