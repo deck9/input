@@ -15,6 +15,7 @@ Lines marked **Upgrade step** need you to act after updating.
 -   Saving an integration in Firefox no longer reloads the page instead of saving it. (#306)
 -   If deleting an integration fails, the panel stays open and shows an error instead of closing as if it had worked. (#308)
 -   The Add Integration panel no longer shows a Delete button; it only shows when you edit an existing integration. (#311)
+-   If saving an integration fails, the panel stays open with your entries and shows an error, with the server's message next to the field it belongs to. (#312)
 
 ### Security
 
